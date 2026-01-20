@@ -7,23 +7,18 @@ import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
 
-// এই কনফিগারেশনটি সেকশনগুলোকে নিচ থেকে ওপরে স্লাইড করে আনবে
 const sectionVariants = {
-  hidden: {
-    opacity: 0,
-    y: 100, // অনেকটা নিচ থেকে আসবে
-    scale: 0.95, // হালকা জুম-ইন ইফেক্ট দেবে
-  },
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      duration: 1.2, // অ্যানিমেশন একটু দীর্ঘ করা হয়েছে যাতে চোখে পড়ে
-      ease: [0.22, 1, 0.36, 1], // কাস্টম বেজিয়ার কার্ভ (খুবই স্মুথ)
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1] as any,
     },
   },
-};
+} as const;
 
 function App() {
   return (
@@ -37,7 +32,6 @@ function App() {
         <Navbar />
 
         <main className="container mx-auto px-4 pt-20">
-          {/* প্রতিটি সেকশনে motion.section ব্যবহার করা হয়েছে */}
           {[
             { id: "home", component: <Hero /> },
             { id: "about", component: <About /> },
@@ -52,8 +46,8 @@ function App() {
               initial="hidden"
               whileInView="visible"
               viewport={{
-                once: false, // এটি true করলে শুধু একবার হবে, false করলে প্রতিবার স্ক্রলিংয়ে হবে
-                amount: 0.15, // সেকশনটি ১৫% স্ক্রিনে আসলেই অ্যানিমেশন শুরু হবে
+                once: false,
+                amount: 0.15,
               }}
               className="py-20"
             >

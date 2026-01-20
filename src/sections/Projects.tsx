@@ -5,7 +5,9 @@ import { Github, ExternalLink, Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Swiper styles
+// @ts-ignore
 import "swiper/css";
+// @ts-ignore
 import "swiper/css/pagination";
 
 const projectsData = [
